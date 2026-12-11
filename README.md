@@ -472,6 +472,15 @@ This README intentionally does not display CI, security, release or license badg
 
 ---
 
+## CI/CD Pipeline (TD 13)
+
+This repository uses two GitHub Actions workflows:
+
+- `.github/workflows/ci.yml`: runs `lint` (`ruff check .` and `ruff format --check .`) followed by `test` (`pytest -q`, only if `lint` passes) on every pull request and non-`main` branch push.
+- `.github/workflows/release.yml`: runs on every merge into `main`, reuses `ci.yml`, computes the next SemVer version with `scripts/next_version.sh` based on Conventional Commits (`feat!:` / `BREAKING CHANGE` -> MAJOR, `feat:` -> MINOR, `fix:` -> PATCH, `docs:` / `ci:` / `test:` / `chore:` -> no tag), and pushes an annotated Git tag.
+
+---
+
 **Course:** MESIFI472326 - Python, Git, Linux  
 **School:** ESILV - A4  
 **Use case:** MarketPulse - Multi-Source Financial Market Data Dashboard
