@@ -3,6 +3,7 @@ import pytest
 from analytics import (
     align_series,
     calculate_base_100,
+    calculate_max_drawdown,
     calculate_period_return,
     calculate_relative_performance,
 )
@@ -65,3 +66,9 @@ def test_calculate_relative_performance(instrument_return, benchmark_return, exp
     assert calculate_relative_performance(instrument_return, benchmark_return) == pytest.approx(
         expected
     )
+
+
+def test_calculate_max_drawdown_known_value():
+    prices = make_rows("AAPL", [100, 120, 90, 110], ["01", "02", "03", "04"])
+
+    assert calculate_max_drawdown(prices) == pytest.approx(-25.0)
