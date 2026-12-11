@@ -25,21 +25,22 @@ def fetch_raw_bloomberg_history(identifier, start_date, end_date):
 def normalize_bloomberg_history(raw_data, canonical_ticker):
     if raw_data["canonical_ticker"] != canonical_ticker:
         raise ValueError(
-            "Ticker mismatch: " + raw_data["canonical_ticker"]
-            + " != " + canonical_ticker
+            "Ticker mismatch: " + raw_data["canonical_ticker"] + " != " + canonical_ticker
         )
 
     rows = []
 
     for obs in raw_data["observations"]:
-        rows.append({
-            "date": obs["observation_date"],
-            "ticker": canonical_ticker,
-            "open": float(obs["open_value"]),
-            "high": float(obs["high_value"]),
-            "low": float(obs["low_value"]),
-            "close": float(obs["close_value"]),
-            "volume": int(obs["volume_value"]),
-        })
+        rows.append(
+            {
+                "date": obs["observation_date"],
+                "ticker": canonical_ticker,
+                "open": float(obs["open_value"]),
+                "high": float(obs["high_value"]),
+                "low": float(obs["low_value"]),
+                "close": float(obs["close_value"]),
+                "volume": int(obs["volume_value"]),
+            }
+        )
 
     return rows
