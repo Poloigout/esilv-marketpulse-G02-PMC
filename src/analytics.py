@@ -48,7 +48,7 @@ def calculate_base_100(prices):
     return result
 
 
-def calculate_max_drawdown(prices):
+def calculate_max_drawdown(prices, *, as_percentage=True):
     if not prices:
         raise ValueError("prices must not be empty")
 
@@ -59,8 +59,8 @@ def calculate_max_drawdown(prices):
         close = row["close"]
         if close > peak:
             peak = close
-        drawdown = (close - peak) / peak * 100
+        drawdown = (close - peak) / peak
         if drawdown < max_drawdown:
             max_drawdown = drawdown
 
-    return max_drawdown
+    return max_drawdown * 100 if as_percentage else max_drawdown

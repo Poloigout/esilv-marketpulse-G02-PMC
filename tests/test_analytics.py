@@ -76,4 +76,5 @@ def test_calculate_relative_performance(instrument_return, benchmark_return, exp
 def test_calculate_max_drawdown_known_value():
     prices = make_rows("AAPL", [100, 120, 90, 110], ["01", "02", "03", "04"])
 
-    assert calculate_max_drawdown(prices) == pytest.approx(-25.0)
+    assert calculate_max_drawdown(prices, as_percentage=True) == pytest.approx(-25.0)
+    assert calculate_max_drawdown(prices, as_percentage=False) == pytest.approx(-0.25)
