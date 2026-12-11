@@ -45,6 +45,11 @@ def test_calculate_period_return_single_observation_is_zero():
     assert calculate_period_return(prices) == pytest.approx(0.0)
 
 
+def test_calculate_period_return_raises_on_empty_prices():
+    with pytest.raises(ValueError, match="prices must not be empty"):
+        calculate_period_return([])
+
+
 def test_calculate_base_100_starts_at_100():
     prices = make_rows("AAPL", [50, 55, 60], ["01", "02", "03"])
 
